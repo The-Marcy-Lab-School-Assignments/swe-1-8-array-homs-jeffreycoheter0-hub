@@ -1,45 +1,99 @@
 // find
-const getUserById = () => { };
+const getUserById = (arr, num) => {
+  return arr.find((arrId) => {
+    return arrId.id === num
+  })
+};
 
 // findIndex
-const getIndexOfApple = () => { };
+const getIndexOfApple = (arr) => {
+  return arr.findIndex((index) => index.name === 'apple')
+};
 
 // reduce
-const getSquaredTotal = () => { };
+const getSquaredTotal = (arr) => {
+  return arr.reduce((a, b) => a + (b * b), 0)
+};
 
 // every
-const hasOnlyEvenNumbers = () => { };
+const hasOnlyEvenNumbers = (arr) => {
+  if (arr.length === 0) {
+    return false;
+  }
+  return arr.every((num) => num % 2 === 0);
+};
 
 // some
-const anyGreaterThan10 = () => { };
+const anyGreaterThan10 = (arr) => {
+  return arr.some((num) => num > 10);
+};
 
 // Use your judgement to decide which array method to use!
-const roundAll = () => { };
+const roundAll = (arr) => {
+  return arr.map((nums) => Math.round(nums));
+};
 
-const onlyStrings = () => { };
+const onlyStrings = (arr) => {
+  return arr.filter((element) => {
+    return typeof element === 'string';
+  })
+};
 
-const stringsToLength = () => { };
+const stringsToLength = (arr) => {
+  return arr.map((string) => string.length)
+};
 
-const totalGreaterThanGiven = () => { };
+const totalGreaterThanGiven = (arr, num) => {
+  const sum = arr.reduce((a, b) => a + b, 0)
+  return sum > num
+};
 
-const numberOfLongWords = () => { };
+const numberOfLongWords = (arr) => {
+  return arr.filter((element) => element.length > 4).length
+};
 
-const numberOfCharacters = () => { };
+const numberOfCharacters = (str) => {
+  return str.split('').reduce((acc, char) => {
+    acc[char] = (acc[char] || 0) + 1;
+    return acc
+  }, {});
+};
 
-const removeJerkFromCompany = () => { };
+const removeJerkFromCompany = (arr) => {
+  const find = arr.findIndex((person) => person.personality === 'jerk');
+  if (find !== -1) {
+    arr.splice(find, 1)
+  }
+};
 
-const chosenCoordinates = () => { };
+const chosenCoordinates = (arr, num) => {
+  return arr.find((newArr) => {
+    return newArr[0] + newArr[1] === num;
+  })
+};
 
 // Sorting Functions
-const sortWords = () => { };
+const sortWords = (arr) => {
+  return arr.toSorted()
+};
 
-const sortNumbers = () => { };
+const sortNumbers = (arr) => {
+  return arr.toSorted((a, b) => a - b)
+};
 
-const sortNumbersBetter = () => { };
+const sortNumbersBetter = (arr, descending = false) => {
+  return arr.toSorted((a, b) => descending ? b - a : a - b);
+};
 
-const sortUsersByOrder = () => { };
+const sortUsersByOrder = (users) => {
+  return users.toSorted((a, b) => a.order - b.order);
+};
 
-const sortUsersByName = () => { };
+const sortUsersByName = (users) => {
+  return users.toSorted((a, b) =>
+    a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+  );
+};
 
 module.exports = {
   getUserById,
